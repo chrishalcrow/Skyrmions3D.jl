@@ -303,7 +303,7 @@ See also [`quadratic_spline_interpolation`](@ref).
 function evaluate_sk(skyrmion, y)
 
     x = skyrmion.grid.x
-    phi=skyrmion.vac
+    phi = copy(skyrmion.vac)
 
     phiinterp = quadratic_spline_interpolation(skyrmion.pion_field, x)
 

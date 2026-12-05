@@ -154,8 +154,7 @@ compute_current(my_skyrmion, label = "stress")
 compute_current(my_skyrmion, label = "NoetherIso")
 compute_current(my_skyrmion, label = "NoetherAxial")
 
-# These are all defined in the technical notes (coming soon!) and will be updated to work
-# with physical units soon...
+# These are all defined in the technical notes in the documentation.
 
 # All these functions work with moment and density. Let's find the density of the (3,3) 
 # component of the second moment of U
@@ -177,6 +176,9 @@ volume(U33_density[1, 1, :, :, :], algorithm = :iso, isorange = 1, isovalue = 10
 # # #       Initialising ADHM skyrmions     # # #
 
 # Another way to create is to make ADHM skyrmion using Quaternions.
+# Makie also exports a `Quaternion`, so we explicitly import the one from Quaternions.jl.
+
+using Quaternions: Quaternion
 
 B=3
 
@@ -209,17 +211,17 @@ plot_baryon_density(my_skyrmion, iso_value = 2.0)
 # That means translating, rotating and isorotating. Functions which end
 # in ! modify the underlying field
 
-translate_sk!(my_skyrmion, [1.0, 0.0, 0.0])
-rotate_sk!(my_skyrmion, pi/8, [0.0, 0.0, 1.0])
-isorotate_sk!(my_skyrmion, pi, [1.0, 0.0, 0.0])
+translate_sk!(my_skyrmion, X=[1.0, 0.0, 0.0])
+rotate_sk!(my_skyrmion, theta=pi/8, n=[0.0, 0.0, 1.0])
+isorotate_sk!(my_skyrmion, theta=pi, n=[1.0, 0.0, 0.0])
 
 plot_baryon_density(my_skyrmion, iso_value = 2.0)
 
 # Or if you don't use a !, you can make new skyrmions. This is good for
 # making something using the product approximation.
 
-skyrmion_1 = translate_sk(my_skyrmion, [1.0, 0.0, 0.0]);
-skyrmion_2 = translate_sk(my_skyrmion, [-3.0, 0.0, 0.0]);
+skyrmion_1 = translate_sk(my_skyrmion, X=[1.0, 0.0, 0.0]);
+skyrmion_2 = translate_sk(my_skyrmion, X=[-3.0, 0.0, 0.0]);
 
 skyrmion_3 = product_approx(skyrmion_1, skyrmion_2);
 
@@ -284,12 +286,6 @@ gradient_flow!(my_skyrmion, steps = 100, checks = 25)
 # Not this time... We can start again.
 
 make_rational_map!(my_skyrmion, p4, q4)
-
-# We can have a bit more fun by using the interactive_flow feature
-
-interactive_flow(my_skyrmion)
-
-# Much more fun!
 
 # That's all for this tutorial. There are a few features hidden in the ?help.
 # If you have naming, features or usage feedback, please let me know!

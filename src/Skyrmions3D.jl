@@ -1,10 +1,13 @@
 module Skyrmions3D
 
 # Plotting
-using Makie, CairoMakie, Requires, Meshing, GeometryBasics, Colors
+using Makie, CairoMakie, Meshing, GeometryBasics, Colors
 
 # Functionality
 using StaticArrays, LinearAlgebra, Interpolations
+
+# Makie also exports a `Quaternion` type, so we need to explicity import.
+import Quaternions
 
 # Save/load
 using TOML, HDF5
