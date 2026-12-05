@@ -47,3 +47,8 @@ make_ADHM!(a_skyrmion, L, M)
       a_skyrmion.pion_field[1, 1, 1, 2]^2 +
       a_skyrmion.pion_field[1, 1, 1, 3]^2 +
       a_skyrmion.pion_field[1, 1, 1, 4]^2 ≈ 1
+
+# Makie exports its own `Quaternion` type. If a user passes this type, we throw an error.
+import Makie
+L_makie = [Makie.Quaternion(0.0, 0.0, 0.0, 1.0) for a = 1:(B+1), b = 1:B]
+@test_throws ArgumentError make_ADHM!(a_skyrmion, L_makie)
