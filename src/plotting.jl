@@ -281,7 +281,7 @@ end
 
 function getmesh(a_density, iso_value, x)
 
-    points, faces = isosurface(a_density, MarchingCubes(iso = iso_value), -1:1, -1:1, -1:1)
+    points, faces = isosurface(a_density, MarchingCubes(iso = iso_value), x[1], x[2], x[3])
 
     Npts = size(points)[1]
     Nfaces = size(faces)[1]
