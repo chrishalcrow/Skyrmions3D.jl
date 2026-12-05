@@ -368,7 +368,7 @@ If `M` is `nothing` then it is assumed `L` is a `(B+1)xB` array containing all t
 
 # Example
 ```
-using Quaternions
+using Quaternions: Quaternion
 
 B=2
 
@@ -397,14 +397,21 @@ function make_ADHM!(an_ADHM_skyrmion, L, M = nothing; tsteps = 42)
         L = L[1, 1:B]
     end
 
+    if !(eltype(L) <: Quaternions.Quaternion && eltype(M) <: Quaternions.Quaternion)
+        throw(
+            ArgumentError(
+                "The Julia ecosystem has several `Quaternion` types with different conventions. " *
+                "make_ADHM! only accepts arrays of `Quaternions.Quaternion` but you have passed " *
+                "data with types $(eltype(L)) and $(eltype(M)). Run `using Quaternions: Quaternion`" *
+                "to use the supported Quaternions type." 
+            ),
+        )
+    end
+
     B = size(L)[1]
 
     L_final = zeros(B, 4)
     M_final = zeros(B, B, 4)
-
-    #if typeof(L[end]) == Quaternion{Float64}
-
-    #println("L[1]: ", typeof(L[1].v3))
 
     for a = 1:B
         L_final[a, 1] = L[a].v3
