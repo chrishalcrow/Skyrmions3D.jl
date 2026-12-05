@@ -63,7 +63,9 @@ This package implements the very efficient [Harland2023](@citet) algorithm from 
 We can make the baryon number 2 toroidal skyrmion as follows:
 
 ``` julia
-using Quaternions
+# Makie also exports a `Quaternion` type with different conventions. 
+#This import ensures we the type that `make_ADHM!` is expecting
+using Quaternions: Quaternion  
 
 B=2
 adhm_data = [ Quaternion(0.0,0.0,0.0,0.0) for a in 1:B+1, b in 1:B]
