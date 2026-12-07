@@ -84,7 +84,7 @@ Future work on the package will focus on responding to the needs of the communit
 
 # Research Impact Statement
 
-`Skyrmions3D.jl` is already having a tangible impact on the research of skyrmions, with a growing list of publications citing the package tracked in the software documentation. Moreover, the package has spurred future development with researchers independent of the core contributors creating forks of the code, and with new skyrmion software integrating `Skyrmions3D.jl` for its core functionality [@Cork2025]. 
+`Skyrmions3D.jl` is already having a tangible impact on the research of skyrmions, with a growing list of publications citing the package tracked in the software documentation. A useful case study is [@Cork2025]; this paper used the existing plotting functionality of `Skyrmions3D.jl`, forking the code to implement a new `make_JNR!` function which initialises a skyrmion of JNR type (analogous to the existing `make_rational_map!` and `make_ADHM!` functions already existing in `Skyrmion3D.jl`), and using this to understand scattering configurations of certain JNR skyrmions. Likewise, [@Cork2024] used the plotting functionality to visualise paths in the configuration space of skyrmions. Other citing works such as [@martincaro2023chargedensityneutronskin], [@martincaro2024] have exploited the efficiency of `Skyrmions3D.jl` to compute properties such as the neutron skin thickness for skyrmions of large baryon number (e.g. $B=240$). These works have included researchers outside the current author group. 
 
 # AI usage disclosure
 
